@@ -3,7 +3,7 @@ import {existsSync, mkdirSync} from 'node:fs'
 import {homedir} from 'node:os'
 import {join} from 'node:path'
 
-import type {Profile} from './types.js'
+import type {AliExpressAuth, AliExpressAuthPatch, Profile} from './types.js'
 
 import {ConfigManager} from './config-manager.js'
 
@@ -59,6 +59,29 @@ export class ToolConfigManager extends ConfigManager<Profile> {
 
     return toolPath
     // #endregion
+  }
+
+  // 合并更新当前档案的认证资源, 保留未指定字段和其他工作参数
+  updateAliExpressAuth(patch: AliExpressAuthPatch): {
+    profileName: string
+    updatedFields: (keyof AliExpressAuth)[]
+  } {
+    this.ensureConfig()
+    const currentProfile = this.getCurrentProfile()
+    if (!currentProfile) throw new Error('未找到当前配置档案')
+
+    const mergedAuth = {...currentProfile.aliExpressAuth, ...patch}
+    const {appKey, appSecret} = mergedAuth
+    if (!appKey || !appSecret) {
+      throw new Error('首次保存认证信息时必须同时提供 app key 和 app secret')
+    }
+
+    const aliExpressAuth: AliExpressAuth = {...mergedAuth, appKey, appSecret}
+    this.upsertProfile({...currentProfile, aliExpressAuth})
+    return {
+      profileName: currentProfile.name,
+      updatedFields: Object.keys(patch) as (keyof AliExpressAuth)[],
+    }
   }
 
   // 模板方法实现: 供基类 ensureConfig 调用, 提供本项目默认档案

@@ -16,6 +16,7 @@
     "@oclif/plugin-not-found": "^4.0.7",
     "@oclif/plugin-version": "^3.0.11",
     "@oclif/plugin-warn-if-update-available": "^4.0.5",
+    "ae_sdk": "^0.6.0",
     "fuse.js": "^7.5.0",
     "pino": "^10.4.0",
     "pino-mongodb": "^5.0.0",

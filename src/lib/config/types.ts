@@ -2,8 +2,21 @@
 
 import type {ConfigFile, NamedProfile} from './config-manager.js'
 
+// 速卖通认证资源: session 对应 SDK 的 access_token
+export interface AliExpressAuth {
+  appKey: string
+  appSecret: string
+  expireTime?: number
+  refreshToken?: string
+  refreshTokenValidTime?: number
+  session?: string
+}
+
+export type AliExpressAuthPatch = Partial<AliExpressAuth>
+
 // 单个配置档案: 在通用 NamedProfile 之上扩展本项目的工作参数(工作目录)
 export interface Profile extends NamedProfile {
+  aliExpressAuth?: AliExpressAuth
   documentsPath?: string
 }
 

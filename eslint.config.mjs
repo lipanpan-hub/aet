@@ -49,6 +49,13 @@ export default [
     },
   },
   {
+    // ae_sdk 的公开参数和类型使用 snake_case/大写缩写, 在 SDK 边界保留其原始命名
+    files: ['src/lib/aliexpress/**/*.ts', 'src/commands/affiliate/**/*.ts', 'src/commands/auth/**/*.ts', 'src/commands/ds/**/*.ts', 'test/commands/ae-sdk.test.ts'],
+    rules: {
+      camelcase: 'off',
+    },
+  },
+  {
     // oclif 模板的 bin 入口依赖 process.exit() 设置非 0 退出码, 属标准用法
     files: ['bin/**/*.js'],
     rules: {
